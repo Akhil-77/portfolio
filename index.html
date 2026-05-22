@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Akhil Jethwa
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+   :root {
+  --bg:#0a0a0a;
+  --bg1:#111;
+  --bg2:#161616;
+  --card:#1a1a1a;
+  --line:#242424;
+  --line2:#2e2e2e;
+  --muted:#888;
+  --sub:#b0b0b0;
+  --body:#d0d0d0;
+  --text:#eee;
+  --white:#f0f0f0;
+  --ac:#cfd152;
+  --ac2:rgba(207,209,82,.08);
+  --ac3:rgba(207,209,82,.20);
+  --ac-d:#a8a940;
+  --gold:#e8b84b;
+  --gold2:rgba(232,184,75,.08);
+  --gold3:rgba(232,184,75,.20);
+  --purple:#a78bfa;
+  --ff:'Cabinet Grotesk',sans-serif;
+  --fi:'Newsreader',serif}
+*,*::before,*::after {
+  box-sizing:border-box;
+  margin:0;
+  padding:0}
+html {
+  scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--body);
+  font-family:var(--ff);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+a {
+  color:inherit;
+  text-decoration:none}
+::-webkit-scrollbar {
+  width:3px}
+::-webkit-scrollbar-thumb {
+  background:var(--line2);
+  border-radius:2px}
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:300;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 52px;
+  background:rgba(10,10,10,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line)}
+.n-logo {
+  font-size:14px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.03em;
+  flex-shrink:0}
+.n-links {
+  display:flex;
+  list-style:none}
+.n-links a {
+  font-size:13px;
+  font-weight:500;
+  color:var(--sub);
+  padding:0 28px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  border-left:1px solid var(--line);
+  transition:color .2s;
+  position:relative}
+.n-links a:last-child {
+  border-right:1px solid var(--line)}
+.n-links a::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:var(--ac);
+  transform:scaleX(0);
+  transition:transform .25s}
+.n-links a:hover {
+  color:var(--text)}
+.n-links a.active {
+  color:var(--white)}
+.n-links a.active::after {
+  transform:scaleX(1)}
+.resume-btn-wrap {
+  position:relative;
+  flex-shrink:0}
+.resume-btn {
+  font-size:12px;
+  font-weight:700;
+  color:var(--bg);
+  background:var(--ac);
+  padding:7px 16px;
+  border-radius:6px;
+  cursor:pointer;
+  border:none;
+  font-family:var(--ff);
+  transition:background .15s;
+  letter-spacing:-.01em;
+  display:flex;
+  align-items:center;
+  gap:6px}
+.resume-btn:hover {
+  background:var(--ac-d)}
+.resume-btn::after {
+  content:'';
+  width:0;
+  height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:5px solid var(--bg);
+  transition:transform .2s}
+.resume-btn-wrap.open .resume-btn::after {
+  transform:rotate(180deg)}
+.resume-dropdown {
+  display:none;
+  position:absolute;
+  top:calc(100% + 6px);
+  right:0;
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:8px;
+  min-width:220px;
+  overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.5);
+  z-index:400}
+.resume-btn-wrap.open .resume-dropdown {
+  display:block}
+.resume-item {
+  display:block;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--text);
+  border-bottom:1px solid var(--line);
+  transition:all .15s;
+  cursor:pointer}
+.resume-item:last-child {
+  border-bottom:none}
+.resume-item:hover {
+  background:var(--bg2);
+  color:var(--ac)}
+.ham {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer}
+.ham span {
+  display:block;
+  width:20px;
+  height:1.5px;
+  background:var(--sub)}
+.mob {
+  display:none;
+  position:fixed;
+  inset:0;
+  top:56px;
+  background:var(--bg);
+  z-index:290;
+  flex-direction:column;
+  border-top:1px solid var(--line)}
+.mob.open {
+  display:flex}
+.mob a {
+  font-size:24px;
+  font-weight:800;
+  color:var(--sub);
+  padding:16px 28px;
+  border-bottom:1px solid var(--line);
+  transition:color .15s}
+.mob a:hover {
+  color:var(--white)}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 52px}
+.hero {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  align-items:center;
+  gap:60px;
+  padding:84px 0 68px;
+  border-bottom:1px solid var(--ac3)}
+.hero-kicker {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ac);
+  margin-bottom:4px}
+.hero-name {
+  font-size:clamp(52px,6.5vw,84px);
+  font-weight:900;
+  color:var(--white);
+  letter-spacing:-.05em;
+  line-height:.88}
+.hero-rule-bottom {
+  border:none;
+  border-top:1px solid var(--line2);
+  margin-top:12px;
+  margin-bottom:28px}
+.inst-strip {
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--ac3);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:20px}
+.inst-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+  padding:14px 18px}
+.inst-row:last-child {
+  border-bottom:none}
+.inst-row:hover {
+  background:var(--bg2)}
+.inst-name {
+  font-size:17px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.03em;
+  line-height:1.15}
+.inst-sub {
+  font-size:11px;
+  color:var(--sub);
+  margin-top:3px}
+.inst-tag {
+  font-size:9px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:4px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  flex-shrink:0;
+  margin-left:16px}
+.tag-ac {
+  color:var(--ac);
+  background:var(--ac2);
+  border:1px solid var(--ac3)}
+.tag-gold {
+  color:var(--gold);
+  background:var(--gold2);
+  border:1px solid var(--gold3)}
+.hero-avail {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--ac);
+  background:var(--ac2);
+  border:1px solid var(--ac3);
+  padding:7px 14px;
+  border-radius:24px;
+  margin-bottom:24px}
+.av-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--ac);
+  box-shadow:0 0 7px var(--ac);
+  animation:blink 2s infinite}
+@keyframes blink {
+0%,100% {
+  opacity:1}
+50% {
+  opacity:.3}
+}
+.hero-btns {
+  display:flex;
+  gap:10px}
+.btn-solid {
+  font-size:13px;
+  font-weight:700;
+  color:var(--bg);
+  background:var(--ac);
+  padding:11px 24px;
+  border-radius:7px;
+  transition:all .15s}
+.btn-solid:hover {
+  background:var(--ac-d)}
+.btn-out {
+  font-size:13px;
+  font-weight:600;
+  color:var(--sub);
+  border:1px solid var(--ac3);
+  padding:11px 24px;
+  border-radius:7px;
+  transition:all .15s}
+.btn-out:hover {
+  color:var(--white);
+  border-color:var(--ac)}
+.portrait {
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--ac3)}
+.portrait img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  display:block}
+.section {
+  padding:88px 0;
+  border-bottom:1px solid var(--ac3)}
+.sec-label {
+  font-size:10px;
+  font-weight:700;
+  color:var(--ac);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px}
+.sec-label::before {
+  content:'';
+  width:16px;
+  height:1.5px;
+  background:var(--ac)}
+.sec-h2 {
+  font-size:clamp(30px,3.8vw,46px);
+  font-weight:900;
+  color:var(--white);
+  letter-spacing:-.04em;
+  line-height:1.05;
+  margin-bottom:44px}
+.sec-h2 em {
+  font-family:var(--fi);
+  font-style:italic;
+  font-weight:300;
+  color:var(--sub)}
+.about-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:52px;
+  align-items:start}
+.who-label {
+  font-size:10px;
+  font-weight:700;
+  color:var(--ac);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:12px}
+.who-title {
+  font-size:22px;
+  font-weight:900;
+  color:var(--white);
+  letter-spacing:-.04em;
+  margin-bottom:14px;
+  line-height:1.15}
+.who-title em {
+  font-family:var(--fi);
+  font-style:italic;
+  font-weight:300;
+  color:var(--ac)}
+.who-body {
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.75;
+  margin-bottom:18px}
+.who-body strong {
+  color:var(--text);
+  font-weight:600}
+.who-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px}
+.wtag,.crs,.sk-b,.ptag,.mtag {
+  font-weight:600;
+  border-radius:6px}
+.wtag {
+  font-size:11px;
+  color:var(--sub);
+  background:var(--card);
+  border:1px solid var(--ac3);
+  padding:5px 12px;
+  transition:all .15s}
+.wtag:hover {
+  color:var(--ac);
+  border-color:var(--ac)}
+.p-cards {
+  display:flex;
+  flex-direction:column;
+  gap:8px}
+.p-card {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:12px;
+  padding:18px 20px;
+  transition:border-color .2s}
+.p-card:hover {
+  border-color:var(--ac)}
+.p-card-title {
+  font-size:14px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.02em;
+  margin-bottom:4px}
+.p-card-sub {
+  font-size:12px;
+  color:var(--sub);
+  line-height:1.6}
+.tl-outer {
+  position:relative;
+  padding-left:44px}
+.tl-rail {
+  position:absolute;
+  left:0;
+  top:12px;
+  bottom:0;
+  width:2px;
+  background:var(--line)}
+.tl-fill {
+  position:absolute;
+  left:0;
+  top:12px;
+  width:2px;
+  height:0%;
+  background:linear-gradient(to bottom,var(--ac),rgba(207,209,82,.15));
+  transition:height .5s cubic-bezier(.16,1,.3,1);
+  z-index:1}
+.tl-entry {
+  position:relative;
+  margin-bottom:48px;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease}
+.tl-entry:last-child {
+  margin-bottom:0}
+.tl-entry.vis {
+  opacity:1;
+  transform:none}
+.tl-dot {
+  position:absolute;
+  left:-51px;
+  top:14px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--line2);
+  z-index:2;
+  transition:border-color .4s,box-shadow .4s}
+.tl-entry.vis .tl-dot {
+  border-color:var(--ac);
+  box-shadow:0 0 0 4px var(--ac2)}
+.tl-period {
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:.04em;
+  margin-bottom:10px}
+.tl-card {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:14px;
+  padding:26px 28px;
+  transition:border-color .2s}
+.tl-card:hover {
+  border-color:var(--ac)}
+.tl-card.light {
+  background:var(--bg1);
+  border-color:var(--ac3)}
+.tl-card.light:hover {
+  border-color:var(--ac)}
+.card-head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:4px;
+  flex-wrap:wrap}
+.card-title {
+  font-size:19px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.03em}
+.card-org {
+  font-size:12px;
+  color:var(--ac);
+  margin-bottom:18px}
+.card-badge {
+  font-size:9px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:4px;
+  white-space:nowrap;
+  flex-shrink:0;
+  letter-spacing:.05em;
+  text-transform:uppercase}
+.usc-courses {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:2px}
+.crs {
+  font-size:11px;
+  color:var(--sub);
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  padding:5px 12px}
+.exp-metrics {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--ac3);
+  border:1px solid var(--ac3);
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:16px}
+.em-box {
+  background:var(--bg1);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:3px}
+.em-n {
+  font-size:21px;
+  font-weight:900;
+  color:var(--ac);
+  letter-spacing:-.05em;
+  line-height:1}
+.em-l {
+  font-size:9px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-top:2px}
+.exp-toggle {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:14px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border:none;
+  background:none;
+  padding:0;
+  font-family:var(--ff);
+  transition:color .2s}
+.exp-toggle:hover {
+  color:var(--ac)}
+.exp-toggle svg {
+  transition:transform .25s;
+  flex-shrink:0}
+.exp-toggle.open svg {
+  transform:rotate(180deg)}
+.exp-body {
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .25s;
+  opacity:0}
+.exp-body.open {
+  max-height:2000px;
+  opacity:1}
+.ach-list {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-top:14px}
+.ach {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:12px;
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  border-radius:8px;
+  padding:11px 14px;
+  transition:border-color .15s}
+.ach:hover {
+  border-color:var(--ac)}
+.ach-text {
+  font-size:13px;
+  color:var(--sub);
+  line-height:1.5}
+.ach-text strong {
+  color:var(--text);
+  font-weight:700}
+.ach-badge {
+  font-size:10px;
+  font-weight:800;
+  color:var(--ac);
+  background:var(--ac2);
+  border:1px solid var(--ac3);
+  padding:3px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+  flex-shrink:0}
+.sk-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px}
+.sk-card {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:14px;
+  padding:22px 24px;
+  transition:border-color .2s}
+.sk-card:hover {
+  border-color:var(--ac)}
+.sk-card-label {
+  font-size:10px;
+  font-weight:800;
+  color:var(--ac);
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px}
+.sk-card-label::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--ac3)}
+.sk-bubbles {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px}
+.sk-b {
+  font-size:12px;
+  padding:6px 13px;
+  border:1px solid var(--ac3);
+  color:var(--text);
+  background:var(--bg2);
+  transition:all .2s;
+  cursor:default}
+.sk-b:hover {
+  color:var(--ac);
+  border-color:var(--ac);
+  background:var(--ac2);
+  transform:translateY(-2px)}
+.proj-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px}
+.proj-card {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:12px;
+  padding:22px 20px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  position:relative;
+  overflow:hidden;
+  transition:all .2s}
+.proj-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:var(--ac);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .25s}
+.proj-card:hover {
+  border-color:var(--ac);
+  transform:translateY(-3px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.proj-card:hover::before {
+  transform:scaleX(1)}
+.proj-card:hover .parr {
+  opacity:1;
+  transform:translate(0,0)}
+.parr {
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:13px;
+  color:var(--ac);
+  opacity:0;
+  transform:translate(-4px,4px);
+  transition:all .2s}
+.proj-type {
+  font-size:10px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em}
+.proj-name {
+  font-size:15px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.03em;
+  line-height:1.2}
+.proj-tagline {
+  font-size:12px;
+  color:var(--muted)}
+.proj-stack {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid var(--ac3)}
+.ptag {
+  font-size:10px;
+  font-weight:500;
+  color:var(--sub);
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  padding:3px 8px;
+  border-radius:4px}
+.modal-bg {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(10px);
+  align-items:center;
+  justify-content:center;
+  padding:24px}
+.modal-bg.open {
+  display:flex}
+.modal {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:16px;
+  max-width:600px;
+  width:100%;
+  max-height:88vh;
+  overflow-y:auto;
+  padding:34px;
+  position:relative;
+  animation:pop .18s ease}
+@keyframes pop {
+from {
+  opacity:0;
+  transform:scale(.96) translateY(10px)}
+to {
+  opacity:1;
+  transform:none}
+}
+.modal-x {
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  background:var(--bg2);
+  border:1px solid var(--line2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:var(--sub);
+  cursor:pointer;
+  transition:all .15s}
+.modal-x:hover {
+  color:var(--white);
+  border-color:var(--ac3)}
+.m-type {
+  font-size:10px;
+  font-weight:700;
+  color:var(--ac);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:7px}
+.m-title {
+  font-size:20px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.04em;
+  line-height:1.1;
+  margin-bottom:16px}
+.m-metrics {
+  display:flex;
+  gap:0;
+  margin-bottom:20px;
+  border:1px solid var(--ac3);
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--ac3)}
+.mm {
+  background:var(--bg1);
+  padding:13px 14px;
+  flex:1}
+.mm+.mm {
+  border-left:1px solid var(--ac3)}
+.mm-v {
+  font-size:17px;
+  font-weight:800;
+  color:var(--ac);
+  letter-spacing:-.04em;
+  line-height:1}
+.mm-l {
+  font-size:9px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-top:2px}
+.m-pts {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:18px}
+.m-pts li {
+  font-size:13px;
+  color:var(--sub);
+  padding-left:16px;
+  position:relative;
+  line-height:1.55}
+.m-pts li::before {
+  content:'-';
+  position:absolute;
+  left:0;
+  color:var(--ac);
+  font-weight:700}
+.m-pts li strong {
+  color:var(--text);
+  font-weight:700}
+.m-stk-lbl {
+  font-size:10px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:8px}
+.m-stack {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px}
+.mtag {
+  font-size:11px;
+  font-weight:500;
+  color:var(--sub);
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  padding:4px 10px;
+  border-radius:5px}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:48px;
+  align-items:start}
+.contact-head {
+  font-size:17px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.03em;
+  margin-bottom:8px}
+.contact-sub {
+  font-size:13px;
+  color:var(--sub);
+  margin-bottom:24px;
+  line-height:1.65}
+.c-links {
+  display:flex;
+  flex-direction:column;
+  gap:7px}
+.c-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:10px;
+  padding:13px 16px;
+  transition:all .15s}
+.c-link:hover {
+  border-color:var(--ac);
+  transform:translateX(3px)}
+.c-icon {
+  width:30px;
+  height:30px;
+  border-radius:6px;
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  color:var(--sub);
+  flex-shrink:0}
+.cl-lbl {
+  font-size:9px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  display:block;
+  margin-bottom:2px}
+.cl-val {
+  font-size:12px;
+  color:var(--white);
+  font-weight:600}
+.form-wrap {
+  background:var(--card);
+  border:1px solid var(--ac3);
+  border-radius:14px;
+  padding:26px}
+.form-title {
+  font-size:15px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-.02em;
+  margin-bottom:3px}
+.form-sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:16px}
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px}
+.fg {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-bottom:10px}
+.fg label {
+  font-size:9px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.07em}
+.fg input,.fg textarea {
+  background:var(--bg2);
+  border:1px solid var(--ac3);
+  border-radius:7px;
+  padding:10px 12px;
+  color:var(--white);
+  font-family:var(--ff);
+  font-size:13px;
+  outline:none;
+  transition:border-color .15s;
+  resize:none;
+  width:100%}
+.fg input:focus,.fg textarea:focus {
+  border-color:var(--ac)}
+.fg textarea {
+  height:90px}
+.form-btn {
+  width:100%;
+  background:var(--ac);
+  color:var(--bg);
+  font-family:var(--ff);
+  font-size:13px;
+  font-weight:800;
+  border:none;
+  border-radius:7px;
+  padding:11px;
+  cursor:pointer;
+  transition:background .15s;
+  margin-top:4px}
+.form-btn:hover {
+  background:var(--ac-d)}
+.form-ok {
+  display:none;
+  font-size:12px;
+  color:var(--ac);
+  font-weight:600;
+  text-align:center;
+  margin-top:10px}
+.form-ok.show {
+  display:block}
+.footer {
+  padding:32px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px}
+.footer p {
+  font-size:11px;
+  color:var(--muted)}
+.fade {
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease}
+.fade.in {
+  opacity:1;
+  transform:none}
+@media(max-width:980px) {
+.wrap {
+  padding:0 24px}
+nav {
+  padding:0 24px}
+.n-links,.resume-btn-wrap {
+  display:none}
+.ham {
+  display:flex}
+.hero {
+  grid-template-columns:1fr;
+  gap:36px;
+  padding:76px 0 52px}
+.portrait {
+  width:100%;
+  max-width:260px;
+  margin:0 auto;
+  aspect-ratio:1/1;
+  order:-1}
+.about-layout {
+  grid-template-columns:1fr;
+  gap:32px}
+.proj-grid {
+  grid-template-columns:1fr 1fr}
+.exp-metrics {
+  grid-template-columns:repeat(2,1fr)}
+.contact-grid {
+  grid-template-columns:1fr}
+}
+@media(max-width:680px) {
+.sk-grid {
+  grid-template-columns:1fr}
+}
+@media(max-width:580px) {
+.hero-name {
+  font-size:44px}
+.proj-grid {
+  grid-template-columns:1fr}
+.exp-metrics {
+  grid-template-columns:repeat(2,1fr)}
+.tl-outer {
+  padding-left:28px}
+.tl-dot {
+  left:-35px}
+.modal {
+  padding:20px}
+.form-row {
+  grid-template-columns:1fr}
+}
+  </style>
+ </head>
+ <body>
+  <nav>
+   <span class="n-logo">
+    Akhil Jethwa
+   </span>
+   <ul class="n-links" id="navLinks">
+    <li>
+     <a data-sec="hero" href="#hero">
+      Home
+     </a>
+    </li>
+    <li>
+     <a data-sec="about" href="#about">
+      About
+     </a>
+    </li>
+    <li>
+     <a data-sec="timeline" href="#timeline">
+      Timeline
+     </a>
+    </li>
+    <li>
+     <a data-sec="skills" href="#skills">
+      Skills
+     </a>
+    </li>
+    <li>
+     <a data-sec="projects" href="#projects">
+      Projects
+     </a>
+    </li>
+    <li>
+     <a data-sec="contact" href="#contact">
+      Contact
+     </a>
+    </li>
+   </ul>
+   <div class="resume-btn-wrap" id="resumeWrap">
+    <button class="resume-btn" id="resumeBtn">
+     Resume
+    </button>
+    <div class="resume-dropdown">
+     <a class="resume-item" href="https://drive.google.com/file/d/1pAO75qEuGO-O2v4odTdrN-shebihH3zh/view?usp=sharing" target="_blank" rel="noopener">
+      Machine Learning Engineer
+     </a>
+     <!-- <a class="resume-item" href="#" onclick="openResume('ai');return false">
+      AI Engineer
+     </a>
+     <a class="resume-item" href="#" onclick="openResume('data');return false">
+      Data Engineer
+     </a> -->
+    </div>
+   </div>
+   <div class="ham" id="ham">
+    <span>
+    </span>
+    <span>
+    </span>
+    <span>
+    </span>
+   </div>
+  </nav>
+  <div class="mob" id="mob">
+   <a class="ml" href="#hero">
+    Home
+   </a>
+   <a class="ml" href="#about">
+    About
+   </a>
+   <a class="ml" href="#timeline">
+    Timeline
+   </a>
+   <a class="ml" href="#skills">
+    Skills
+   </a>
+   <a class="ml" href="#projects">
+    Projects
+   </a>
+   <a class="ml" href="#contact">
+    Contact
+   </a>
+  </div>
+  <section id="hero">
+   <div class="wrap">
+    <div class="hero">
+     <div>
+      <div class="hero-kicker">
+       Hi, I'm
+      </div>
+      <h1 class="hero-name">
+       Akhil
+       <br/>
+       Jethwa
+      </h1>
+      <hr class="hero-rule-bottom"/>
+      <div class="inst-strip">
+       <div class="inst-row">
+        <div>
+         <div class="inst-name">
+          Arizona State University
+         </div>
+         <div class="inst-sub">
+          Master of Science in Computer Science  ·  Tempe, AZ  ·  Class of 2026  ·  GPA: 3.59/4.0
+         </div>
+        </div>
+        <span class="inst-tag tag-ac">
+         Graduated
+        </span>
+       </div>
+       <div class="inst-row">
+        <div>
+         <div class="inst-name">
+          LST Capital
+         </div>
+         <div class="inst-sub">
+          Machine Learning Engineer  ·  Ahmedabad, India
+         </div>
+        </div>
+        <span class="inst-tag tag-gold">
+         Former
+        </span>
+       </div>
+      </div>
+      <div class="hero-avail">
+       <div class="av-dot">
+       </div>
+       Open to Machine Learning, AI, and Data Engineering roles
+      </div>
+      <div class="hero-btns">
+       <a class="btn-solid" href="#projects">
+        View projects
+       </a>
+       <a class="btn-out" href="#contact">
+        Get in touch
+       </a>
+      </div>
+     </div>
+     <div class="portrait">
+      <img alt="Akhil Jethwa" src="https://lh3.googleusercontent.com/d/1oFpL7K9s8WgPeYhT6XBP9NYS-AZ8O0QE"/>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section fade" id="about">
+   <div class="wrap">
+    <div class="sec-label">
+     About
+    </div>
+    <h2 class="sec-h2">
+     A bit about
+     <em>
+      me
+     </em>
+    </h2>
+    <div class="about-layout">
+     <div>
+      <div class="who-label">
+       Who I am
+      </div>
+      <div class="who-title">
+       I build AI systems that
+       <em>
+        ship
+       </em>
+       .
+      </div>
+      <div class="who-body">
+       I am a
+       <strong>
+        Machine Learning Engineer, AI Engineer, and Data Engineer
+       </strong>
+       pursuing an MS in Computer Science at
+       <strong>
+        Arizona State University
+       </strong>
+       . My work spans ETL pipelines, OCR and NLP agents, real-time computer vision, multimodal learning, and production ML services.
+       <br/>
+       <br/>
+       At
+       <strong>
+        ASU
+       </strong>
+       , I process thousands of transcripts weekly through AI-powered OCR and NLP workflows. Previously at
+       <strong>
+        LST Capital
+       </strong>
+       , I built real-time computer vision and ML pipelines using YOLO, Faster R-CNN, Kafka, PySpark, FastAPI, Docker, AWS, Prometheus, and Grafana. I am especially interested in practical AI infrastructure: data pipelines, model deployment, monitoring, retrieval systems, and reliable ML products.
+      </div>
+      <div class="who-tags">
+       <span class="wtag">
+        Machine Learning
+       </span>
+       <span class="wtag">
+        AI Engineering
+       </span>
+       <span class="wtag">
+        Data Engineering
+       </span>
+       <span class="wtag">
+        Computer Vision
+       </span>
+       <span class="wtag">
+        RAG Pipelines
+       </span>
+       <span class="wtag">
+        MLOps
+       </span>
+      </div>
+     </div>
+     <div class="p-cards">
+      <div class="p-card">
+       <div class="p-card-title">
+        <i class="fa-solid fa-brain" style="color:#fff;margin-right:8px">
+        </i>
+        AI and ML systems
+       </div>
+       <div class="p-card-sub">
+        Experience building ML pipelines, vision-language models, RAG systems, model monitoring, and production inference services.
+       </div>
+      </div>
+      <div class="p-card">
+       <div class="p-card-title">
+        <i class="fa-solid fa-database" style="color:#fff;margin-right:8px">
+        </i>
+        Data pipelines
+       </div>
+       <div class="p-card-sub">
+        ETL, PySpark, Kafka, Airflow, OCR/NLP workflows, transcript processing, and structured data systems for high-volume operations.
+       </div>
+      </div>
+      <div class="p-card">
+       <div class="p-card-title">
+        <i class="fa-solid fa-chart-line" style="color:#fff;margin-right:8px">
+        </i>
+        Production monitoring
+       </div>
+       <div class="p-card-sub">
+        Prometheus, Grafana, latency tracking, throughput monitoring, error-rate dashboards, and model-health observability.
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section fade" id="timeline">
+   <div class="wrap">
+    <div class="sec-label">
+     Timeline
+    </div>
+    <h2 class="sec-h2">
+     Education &
+     <em>
+      Experience
+     </em>
+    </h2>
+    <div class="tl-outer">
+     <div class="tl-rail">
+     </div>
+     <div class="tl-fill" id="tlFill">
+     </div>
+     <div class="tl-entry">
+      <div class="tl-dot">
+      </div>
+      <div class="tl-period">
+       August 2024 to May 2026
+      </div>
+      <div class="tl-card">
+       <div class="card-head">
+        <div>
+         <div class="card-title">
+          Master of Science in Computer Science
+         </div>
+         <div class="card-org">
+          Arizona State University  ·  Tempe, AZ  ·  GPA: 3.59/4.0
+         </div>
+        </div>
+        <span class="card-badge tag-ac">
+         In Progress
+        </span>
+       </div>
+       <div class="usc-courses">
+        <span class="crs">
+         Statistical Machine Learning
+        </span>
+        <span class="crs">
+         Data Visualization
+        </span>
+        <span class="crs">
+         Data Mining
+        </span>
+        <span class="crs">
+         Pattern Recognition
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="tl-entry">
+      <div class="tl-dot">
+      </div>
+      <div class="tl-period">
+       November 2024 to Present
+      </div>
+      <div class="tl-card">
+       <div class="card-head">
+        <div>
+         <div class="card-title">
+          Graduate Student Assistant, Student Data Verifier
+         </div>
+         <div class="card-org">
+          Arizona State University  ·  Tempe, AZ
+         </div>
+        </div>
+       </div>
+       <div class="exp-metrics">
+        <div class="em-box">
+         <div class="em-n">
+          50+
+         </div>
+         <div class="em-l">
+          Countries
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          3K+
+         </div>
+         <div class="em-l">
+          Transcripts / week
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          OCR
+         </div>
+         <div class="em-l">
+          AI extraction
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          HITL
+         </div>
+         <div class="em-l">
+          Feedback loop
+         </div>
+        </div>
+       </div>
+       <button class="exp-toggle" onclick="toggleExp(this)">
+        <svg fill="none" height="14" viewbox="0 0 14 14" width="14">
+         <path d="M2 4.5L7 9.5L12 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+         </path>
+        </svg>
+        Show details
+       </button>
+       <div class="exp-body">
+        <div class="ach-list">
+         <div class="ach">
+          <div class="ach-text">
+           Developed and optimized
+           <strong>
+            ETL pipelines
+           </strong>
+           for unstructured transcript data from 50+ countries, improving processing speed, scalability, and data consistency.
+          </div>
+          <div class="ach-badge">
+           50+ countries
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Extracted and structured domestic and international transcripts using
+           <strong>
+            AI-powered OCR and NLP agents
+           </strong>
+           , processing 3,000+ transcripts weekly for PeopleSoft and Unity Client workflows.
+          </div>
+          <div class="ach-badge">
+           3K+ weekly
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Built a
+           <strong>
+            human-in-the-loop feedback pipeline
+           </strong>
+           that captures reviewer corrections for prompt refinement and fine-tuning workflows.
+          </div>
+          <div class="ach-badge">
+           Feedback loop
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="tl-entry">
+      <div class="tl-dot">
+      </div>
+      <div class="tl-period">
+       May 2023 to June 2024
+      </div>
+      <div class="tl-card light">
+       <div class="card-head">
+        <div>
+         <div class="card-title">
+          Machine Learning Engineer
+         </div>
+         <div class="card-org">
+          LST Capital  ·  Ahmedabad, India
+         </div>
+        </div>
+       </div>
+       <div class="exp-metrics">
+        <div class="em-box">
+         <div class="em-n">
+          5M+
+         </div>
+         <div class="em-l">
+          Residents served
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          2
+         </div>
+         <div class="em-l">
+          Production models
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          40%
+         </div>
+         <div class="em-l">
+          Faster detection
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          CV
+         </div>
+         <div class="em-l">
+          Traffic ML
+         </div>
+        </div>
+       </div>
+       <button class="exp-toggle" onclick="toggleExp(this)">
+        <svg fill="none" height="14" viewbox="0 0 14 14" width="14">
+         <path d="M2 4.5L7 9.5L12 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+         </path>
+        </svg>
+        Show details
+       </button>
+       <div class="exp-body">
+        <div class="ach-list">
+         <div class="ach">
+          <div class="ach-text">
+           Implemented real-time computer vision pipelines using
+           <strong>
+            YOLO, Faster R-CNN, and PyTorch
+           </strong>
+           for vehicle detection in traffic monitoring infrastructure serving 5M+ residents.
+          </div>
+          <div class="ach-badge">
+           5M+ residents
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Built end-to-end ML pipelines using
+           <strong>
+            Kafka, PySpark, FastAPI, Docker, and AWS
+           </strong>
+           , enabling low-latency deployment for 2 production models.
+          </div>
+          <div class="ach-badge">
+           2 models
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Engineered
+           <strong>
+            Prometheus and Grafana
+           </strong>
+           monitoring dashboards for latency, throughput, error rates, and model health, improving incident detection by 40%.
+          </div>
+          <div class="ach-badge">
+           40% faster
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="tl-entry">
+      <div class="tl-dot">
+      </div>
+      <div class="tl-period">
+       January 2023 to April 2023
+      </div>
+      <div class="tl-card light">
+       <div class="card-head">
+        <div>
+         <div class="card-title">
+          Research and Development Intern
+         </div>
+         <div class="card-org">
+          Pandit Deendayal Energy University  ·  Gandhinagar, India
+         </div>
+        </div>
+       </div>
+       <div class="exp-metrics" style="grid-template-columns:repeat(3,1fr)">
+        <div class="em-box">
+         <div class="em-n">
+          91%
+         </div>
+         <div class="em-l">
+          Accuracy
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          8%
+         </div>
+         <div class="em-l">
+          Baseline lift
+         </div>
+        </div>
+        <div class="em-box">
+         <div class="em-n">
+          3
+         </div>
+         <div class="em-l">
+          Explainability methods
+         </div>
+        </div>
+       </div>
+       <button class="exp-toggle" onclick="toggleExp(this)">
+        <svg fill="none" height="14" viewbox="0 0 14 14" width="14">
+         <path d="M2 4.5L7 9.5L12 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+         </path>
+        </svg>
+        Show details
+       </button>
+       <div class="exp-body">
+        <div class="ach-list">
+         <div class="ach">
+          <div class="ach-text">
+           Architected a
+           <strong>
+            CLIP-based vision-language classification model
+           </strong>
+           using PyTorch, ViT, and CUDA with contrastive learning and cosine similarity to achieve 91% accuracy.
+          </div>
+          <div class="ach-badge">
+           91% accuracy
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Built multimodal ML pipelines with
+           <strong>
+            CLAHE, circle-crop preprocessing, ViT feature encoding, LLM-generated embeddings, and similarity-based inference
+           </strong>
+           .
+          </div>
+          <div class="ach-badge">
+           8% lift
+          </div>
+         </div>
+         <div class="ach">
+          <div class="ach-text">
+           Implemented
+           <strong>
+            SHAP, Grad-CAM, and LIME
+           </strong>
+           interpretability plus real-time inference workflows using Flask APIs, Docker, and AWS.
+          </div>
+          <div class="ach-badge">
+           Interpretable ML
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="tl-entry">
+      <div class="tl-dot">
+      </div>
+      <div class="tl-period">
+       August 2020 to May 2024
+      </div>
+      <div class="tl-card light">
+       <div class="card-head">
+        <div>
+         <div class="card-title">
+          Bachelor of Technology in Computer Science and Engineering
+         </div>
+         <div class="card-org">
+          Pandit Deendayal Energy University  ·  Gandhinagar, India  ·  GPA: 9.41/10.0
+         </div>
+        </div>
+        <span class="card-badge tag-gold">
+         Graduated
+        </span>
+       </div>
+       <div class="usc-courses">
+        <span class="crs">
+         Algorithms and Data Structures
+        </span>
+        <span class="crs">
+         Operating Systems
+        </span>
+        <span class="crs">
+         Deep Learning
+        </span>
+        <span class="crs">
+         Computer Architecture
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section fade" id="skills">
+   <div class="wrap">
+    <div class="sec-label">
+     Skills
+    </div>
+    <h2 class="sec-h2">
+     Tech
+     <em>
+      stack
+     </em>
+    </h2>
+    <div class="sk-grid">
+     <div class="sk-card">
+      <div class="sk-card-label">
+       Languages
+      </div>
+      <div class="sk-bubbles">
+       <span class="sk-b">
+        Python
+       </span>
+       <span class="sk-b">
+        SQL
+       </span>
+       <span class="sk-b">
+        Java
+       </span>
+       <span class="sk-b">
+        C++
+       </span>
+       <span class="sk-b">
+        R
+       </span>
+       <span class="sk-b">
+        JavaScript
+       </span>
+      </div>
+     </div>
+     <div class="sk-card">
+      <div class="sk-card-label">
+       Machine Learning
+      </div>
+      <div class="sk-bubbles">
+       <span class="sk-b">
+        PyTorch
+       </span>
+       <span class="sk-b">
+        TensorFlow
+       </span>
+       <span class="sk-b">
+        Scikit-learn
+       </span>
+       <span class="sk-b">
+        Keras
+       </span>
+       <span class="sk-b">
+        OpenCV
+       </span>
+       <span class="sk-b">
+        YOLO
+       </span>
+       <span class="sk-b">
+        Transformers
+       </span>
+       <span class="sk-b">
+        LangChain
+       </span>
+       <span class="sk-b">
+        FAISS
+       </span>
+      </div>
+     </div>
+     <div class="sk-card">
+      <div class="sk-card-label">
+       Data & Cloud
+      </div>
+      <div class="sk-bubbles">
+       <span class="sk-b">
+        PostgreSQL
+       </span>
+       <span class="sk-b">
+        MySQL
+       </span>
+       <span class="sk-b">
+        MongoDB
+       </span>
+       <span class="sk-b">
+        Kafka
+       </span>
+       <span class="sk-b">
+        PySpark
+       </span>
+       <span class="sk-b">
+        Airflow
+       </span>
+       <span class="sk-b">
+        Databricks
+       </span>
+       <span class="sk-b">
+        BigQuery
+       </span>
+       <span class="sk-b">
+        AWS
+       </span>
+       <span class="sk-b">
+        GCP
+       </span>
+      </div>
+     </div>
+     <div class="sk-card">
+      <div class="sk-card-label">
+       Frameworks & Tools
+      </div>
+      <div class="sk-bubbles">
+       <span class="sk-b">
+        FastAPI
+       </span>
+       <span class="sk-b">
+        Flask
+       </span>
+       <span class="sk-b">
+        Streamlit
+       </span>
+       <span class="sk-b">
+        React
+       </span>
+       <span class="sk-b">
+        Node.js
+       </span>
+       <span class="sk-b">
+        Git
+       </span>
+       <span class="sk-b">
+        GitHub
+       </span>
+       <span class="sk-b">
+        Prometheus
+       </span>
+       <span class="sk-b">
+        Grafana
+       </span>
+       <span class="sk-b">
+        Tableau
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section fade" id="projects">
+   <div class="wrap">
+    <div class="sec-label">
+     Projects
+    </div>
+    <h2 class="sec-h2">
+     Things I've
+     <em>
+      built
+     </em>
+    </h2>
+    <div class="proj-grid">
+     <div class="proj-card" onclick="openModal('p1')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       RAG · Healthcare
+      </div>
+      <div class="proj-name">
+       Retrieval-Augmented Generation System for Healthcare
+      </div>
+      <div class="proj-tagline">
+       Medical document RAG pipeline
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        PyTorch
+       </span>
+       <span class="ptag">
+        LangChain
+       </span>
+       <span class="ptag">
+        FAISS
+       </span>
+       <span class="ptag">
+        Transformers
+       </span>
+       <span class="ptag">
+        Streamlit
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p2')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       ML · Healthcare
+      </div>
+      <div class="proj-name">
+       Optimized Neural Networks for Malaria Diagnosis
+      </div>
+      <div class="proj-tagline">
+       CNN-based malaria diagnosis
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        TensorFlow
+       </span>
+       <span class="ptag">
+        PyTorch
+       </span>
+       <span class="ptag">
+        CUDA
+       </span>
+       <span class="ptag">
+        W&B
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p10')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       React · Data Viz
+      </div>
+      <div class="proj-name">
+       COVID-19 Live Tracker
+      </div>
+      <div class="proj-tagline">
+       Real-time global COVID dashboard
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        React
+       </span>
+       <span class="ptag">
+        JavaScript
+       </span>
+       <span class="ptag">
+        disease.sh
+       </span>
+       <span class="ptag">
+        Charts
+       </span>
+       <span class="ptag">
+        Maps
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p11')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       OS · Backend
+      </div>
+      <div class="proj-name">
+       CPU Scheduling Simulator
+      </div>
+      <div class="proj-tagline">
+       Web simulator for process scheduling
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Node.js
+       </span>
+       <span class="ptag">
+        Express.js
+       </span>
+       <span class="ptag">
+        PostgreSQL
+       </span>
+       <span class="ptag">
+        Vanilla JS
+       </span>
+       <span class="ptag">
+        Bootstrap
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p12')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       Kaggle · ML
+      </div>
+      <div class="proj-name">
+       Playground S4E1: EDA + XGBoost
+      </div>
+      <div class="proj-tagline">
+       Exploratory analysis and modeling
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        Pandas
+       </span>
+       <span class="ptag">
+        EDA
+       </span>
+       <span class="ptag">
+        XGBoost
+       </span>
+       <span class="ptag">
+        Kaggle
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p13')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       GenAI · EDA
+      </div>
+      <div class="proj-name">
+       Using Generative AI for EDA
+      </div>
+      <div class="proj-tagline">
+       AI-assisted exploratory analysis
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        Generative AI
+       </span>
+       <span class="ptag">
+        EDA
+       </span>
+       <span class="ptag">
+        Kaggle
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p14')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       Vision · ViT
+      </div>
+      <div class="proj-name">
+       ISIC 2024 Vision Transformers
+      </div>
+      <div class="proj-tagline">
+       Skin lesion classification notebook
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        ViT
+       </span>
+       <span class="ptag">
+        Transformers
+       </span>
+       <span class="ptag">
+        Computer Vision
+       </span>
+       <span class="ptag">
+        Kaggle
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p15')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       Data Analysis
+      </div>
+      <div class="proj-name">
+       EDA on Global Energy Data
+      </div>
+      <div class="proj-tagline">
+       Global energy dataset exploration
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        Pandas
+       </span>
+       <span class="ptag">
+        Visualization
+       </span>
+       <span class="ptag">
+        EDA
+       </span>
+       <span class="ptag">
+        Kaggle
+       </span>
+      </div>
+     </div>
+     <div class="proj-card" onclick="openModal('p16')">
+      <span class="parr">
+       ↗
+      </span>
+      <div class="proj-type">
+       GenAI · Data Science
+      </div>
+      <div class="proj-name">
+       Gemma AI Assistant
+      </div>
+      <div class="proj-tagline">
+       AI assistant for data science workflows
+      </div>
+      <div class="proj-stack">
+       <span class="ptag">
+        Python
+       </span>
+       <span class="ptag">
+        Gemma
+       </span>
+       <span class="ptag">
+        LLM
+       </span>
+       <span class="ptag">
+        Data Science
+       </span>
+       <span class="ptag">
+        Kaggle
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section fade" id="contact">
+   <div class="wrap">
+    <div class="sec-label">
+     Contact
+    </div>
+    <h2 class="sec-h2">
+     Let's
+     <em>
+      connect
+     </em>
+    </h2>
+    <div class="contact-grid">
+     <div>
+      <div class="contact-head">
+       Open to AI, ML, and Data Engineering roles
+      </div>
+      <div class="contact-sub">
+       Based in Phoenix, Arizona. Interested in machine learning engineering, AI engineering, data engineering, computer vision, RAG, and MLOps opportunities.
+      </div>
+      <div class="c-links">
+       <a class="c-link" href="mailto:jethwaakhil@gmail.com">
+        <div class="c-icon">
+         @
+        </div>
+        <div>
+         <span class="cl-lbl">
+          Email
+         </span>
+         <span class="cl-val">
+          jethwaakhil@gmail.com
+         </span>
+        </div>
+       </a>
+       <a class="c-link" href="https://linkedin.com/in/Akhil-Jethwa" target="_blank">
+        <div class="c-icon">
+         in
+        </div>
+        <div>
+         <span class="cl-lbl">
+          LinkedIn
+         </span>
+         <span class="cl-val">
+          LinkedIn
+         </span>
+        </div>
+       </a>
+       <div class="c-link">
+        <div class="c-icon">
+         AZ
+        </div>
+        <div>
+         <span class="cl-lbl">
+          Location
+         </span>
+         <span class="cl-val">
+          Phoenix, Arizona
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="form-wrap">
+      <div class="form-title">
+       Send a message
+      </div>
+      <div class="form-sub">
+       Goes straight to my inbox. Replies within 24 hours.
+      </div>
+      <form action="https://formspree.io/f/mdaynyol" id="cForm" method="POST">
+       <div class="form-row">
+        <div class="fg">
+         <label>
+          Name
+         </label>
+         <input name="name" placeholder="Your name" required="" type="text"/>
+        </div>
+        <div class="fg">
+         <label>
+          Email
+         </label>
+         <input name="email" placeholder="you@company.com" required="" type="email"/>
+        </div>
+       </div>
+       <div class="fg">
+        <label>
+         Subject
+        </label>
+        <input name="subject" placeholder="Role · Internship · Collaboration" type="text"/>
+       </div>
+       <div class="fg">
+        <label>
+         Message
+        </label>
+        <textarea name="message" placeholder="What's on your mind?" required=""></textarea>
+       </div>
+       <button class="form-btn" id="fBtn" type="submit">
+        Send message
+       </button>
+       <div class="form-ok" id="fOk">
+        Message sent: I'll get back to you soon.
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="wrap">
+   <footer class="footer">
+    <p>
+     Akhil Jethwa  ·  2026
+    </p>
+    <p>
+     Deploy free on GitHub Pages
+    </p>
+   </footer>
+  </div>
+  <div class="modal-bg" id="mBg" onclick="closeM(event)">
+   <div class="modal" id="mContent">
+   </div>
+  </div>
+  <script>
+   const P = {
+  p1: {
+    type: 'RAG · Healthcare',
+    name: 'Retrieval-Augmented Generation System for Healthcare',
+    metrics: [
+      { v: '500+', l: 'Pages indexed' },
+      { v: '22%', l: 'Top-5 lift' },
+      { v: '<3s', l: 'Response latency' }
+    ],
+    pts: [
+      'Designed a RAG pipeline for <strong>500+ pages of medical documents</strong> using LangChain, FAISS, and Transformers.',
+      'Implemented chunking, embeddings, and re-ranking to improve <strong>top-5 retrieval accuracy by 22%</strong>.',
+      'Applied <strong>LoRA-based fine-tuning</strong> on domain-specific QA pairs.',
+      'Built a Streamlit interface supporting <strong>3 LLMs</strong> with real-time querying and sub-3 second latency.'
+    ],
+    stack: ['PyTorch', 'LangChain', 'FAISS', 'Transformers', 'Streamlit']
+  },
+  p2: {
+    type: 'ML · Healthcare',
+    name: 'Optimized Neural Networks for Malaria Diagnosis',
+    metrics: [
+      { v: '27K+', l: 'Images' },
+      { v: '5%', l: 'Accuracy lift' },
+      { v: '40+', l: 'Experiments' }
+    ],
+    pts: [
+      'Engineered CNN-based malaria image classification models on <strong>27,000+ cell images</strong> using TensorFlow, PyTorch, and CUDA.',
+      'Improved classification accuracy by <strong>5%</strong> through custom layers and enhanced training.',
+      'Created reproducible ML pipelines with <strong>TensorBoard and Weights & Biases</strong>.',
+      'Tracked 40+ experiments across CNN architectures, augmentation strategies, and hyperparameter configurations.'
+    ],
+    stack: ['Python', 'TensorFlow', 'TensorBoard', 'Weights & Biases', 'PyTorch']
+  },
+  p10: {
+    type: 'React · Data Visualization',
+    name: 'COVID-19 Live Tracker React App',
+    demoUrl: 'https://covid19-live-tracker-2023.netlify.app',
+    metrics: [
+      { v: 'Live', l: 'API data' },
+      { v: 'Global', l: 'Coverage' },
+      { v: 'No reload', l: 'SPA UX' }
+    ],
+    pts: [
+      'Built a React-based COVID tracker with <strong>real-time confirmed cases, deaths, and recovery statistics</strong>.',
+      'Used asynchronous GET requests to the <strong>disease.sh API</strong> to fetch dynamic global and country-level COVID data.',
+      'Presented outbreak data through an interactive dashboard with <strong>charts, maps, and geographical views</strong>.',
+      'Prioritized smooth single-page app interactions with <strong>no full page reloads</strong>.'
+    ],
+    stack: ['React', 'JavaScript', 'disease.sh API', 'Charts', 'Maps']
+  },
+  p11: {
+    type: 'Operating Systems · Backend',
+    name: 'OS Lab CPU Scheduling Simulator',
+    metrics: [
+      { v: '4', l: 'Algorithms' },
+      { v: 'REST', l: 'API layer' },
+      { v: 'SQL', l: 'Storage' }
+    ],
+    pts: [
+      'Built a web application that simulates CPU/process scheduling algorithms in the backend and returns results to the client.',
+      'Implemented <strong>FCFS, SJF Preemptive, SJF Non-Preemptive, and Round-Robin Scheduling</strong>.',
+      'Created REST API endpoints with <strong>Express.js</strong> and a <strong>Node.js</strong> server layer.',
+      'Stored scheduling data in <strong>PostgreSQL</strong> and built the frontend with Vanilla JavaScript and Bootstrap.'
+    ],
+    stack: ['Express.js', 'Node.js', 'PostgreSQL', 'Vanilla JS', 'Bootstrap']
+  },
+  p12: {
+    type: 'Kaggle · Machine Learning',
+    name: 'Playground S4E1: EDA + Modeling with XGBoost',
+    notebookUrl: 'https://www.kaggle.com/code/akhiljethwa/playground-s4e1-eda-modeling-xgboost',
+    metrics: [
+      { v: 'EDA', l: 'Analysis' },
+      { v: 'XGBoost', l: 'Model' },
+      { v: 'Kaggle', l: 'Notebook' }
+    ],
+    pts: [
+      'Created a Kaggle notebook focused on exploratory data analysis and structured ML modeling.',
+      'Built an <strong>XGBoost-based modeling workflow</strong> for the Playground Series S4E1 problem.',
+      'Used feature exploration, preprocessing, and model evaluation to iterate on predictive performance.',
+      'Packaged the analysis as a reproducible notebook for experimentation and sharing.'
+    ],
+    stack: ['Python', 'Pandas', 'EDA', 'XGBoost', 'Kaggle']
+  },
+  p13: {
+    type: 'Generative AI · EDA',
+    name: 'Using Generative AI for EDA',
+    notebookUrl: 'https://www.kaggle.com/code/akhiljethwa/using-generative-ai-for-eda',
+    metrics: [
+      { v: 'GenAI', l: 'Workflow' },
+      { v: 'EDA', l: 'Analysis' },
+      { v: 'Kaggle', l: 'Notebook' }
+    ],
+    pts: [
+      'Explored how generative AI can assist exploratory data analysis workflows.',
+      'Used AI-assisted reasoning to guide data understanding, feature inspection, and analytical direction.',
+      'Combined traditional EDA techniques with generative AI support for faster insight discovery.',
+      'Published the workflow as a Kaggle notebook.'
+    ],
+    stack: ['Python', 'Generative AI', 'EDA', 'Data Analysis', 'Kaggle']
+  },
+  p14: {
+    type: 'Computer Vision · ViT',
+    name: 'ISIC 2024 Vision Transformers',
+    notebookUrl: 'https://www.kaggle.com/code/akhiljethwa/isic-2024-vision-transformers-vit-updated',
+    metrics: [
+      { v: 'ViT', l: 'Architecture' },
+      { v: 'ISIC', l: 'Dataset' },
+      { v: 'Vision', l: 'Task' }
+    ],
+    pts: [
+      'Built a Kaggle notebook for ISIC 2024 skin lesion analysis using <strong>Vision Transformers</strong>.',
+      'Applied transformer-based computer vision techniques to medical image classification workflows.',
+      'Structured the notebook around model experimentation, preprocessing, and performance iteration.',
+      'Focused on a modern ViT-based approach for image classification.'
+    ],
+    stack: ['Python', 'Vision Transformers', 'ViT', 'Computer Vision', 'Kaggle']
+  },
+  p15: {
+    type: 'Data Analysis',
+    name: 'EDA on Global Energy Data',
+    notebookUrl: 'https://www.kaggle.com/code/akhiljethwa/eda-on-global-energy-data',
+    metrics: [
+      { v: 'Energy', l: 'Domain' },
+      { v: 'EDA', l: 'Analysis' },
+      { v: 'Viz', l: 'Insights' }
+    ],
+    pts: [
+      'Performed exploratory data analysis on global energy data.',
+      'Analyzed trends and patterns across energy-related variables using Python-based data workflows.',
+      'Created visualizations to communicate dataset structure, distributions, and relationships.',
+      'Published the analysis as a Kaggle notebook for reproducible review.'
+    ],
+    stack: ['Python', 'Pandas', 'Visualization', 'EDA', 'Kaggle']
+  },
+  p16: {
+    type: 'Generative AI · Data Science',
+    name: 'Gemma: AI Assistant for Data Science',
+    notebookUrl: 'https://www.kaggle.com/code/akhiljethwa/gemma-building-ai-assistant-for-data-science',
+    metrics: [
+      { v: 'Gemma', l: 'Model' },
+      { v: 'AI', l: 'Assistant' },
+      { v: 'DS', l: 'Workflow' }
+    ],
+    pts: [
+      'Built a Kaggle notebook exploring a <strong>Gemma-powered AI assistant</strong> for data science workflows.',
+      'Designed the assistant concept around helping with analysis, experimentation, and notebook-based productivity.',
+      'Applied generative AI techniques to support data science reasoning and task execution.',
+      'Published the project as a Kaggle notebook.'
+    ],
+    stack: ['Python', 'Gemma', 'Generative AI', 'Data Science', 'Kaggle']
+  }
+};
+function openModal(id) {
+  const p = P[id];
+  const actionButtons = [
+    p.github ? `<a href="${p.github}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 18px;border:1px solid var(--ac3);border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--ac2)'" onmouseout="this.style.background='transparent'">View on GitHub</a>` : '',
+    p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;margin-left:10px;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--ac);text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--ac-d)'" onmouseout="this.style.background='var(--ac)'">Live Demo</a>` : '',
+    p.notebookUrl ? `<a href="${p.notebookUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;margin-left:10px;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--ac);text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--ac-d)'" onmouseout="this.style.background='var(--ac)'">View Notebook</a>` : '',
+    p.playUrl ? `<a href="${p.playUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;margin-left:10px;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--ac);text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--ac-d)'" onmouseout="this.style.background='var(--ac)'">&#9654; Play Now</a>` : ''
+  ].join('');
+
+  document.getElementById('mContent').innerHTML = `
+    <button class="modal-x" onclick="closeM()">&#x2715;</button>
+    <div class="m-type">${p.type}</div>
+    <div class="m-title">${p.name}</div>
+    <div class="m-metrics">
+      ${p.metrics.map(m => `<div class="mm"><div class="mm-v">${m.v}</div><div class="mm-l">${m.l}</div></div>`).join('')}
+    </div>
+    <ul class="m-pts">
+      ${p.pts.map(x => `<li>${x}</li>`).join('')}
+    </ul>
+    <div class="m-stk-lbl">Tech Stack</div>
+    <div class="m-stack">
+      ${p.stack.map(s => `<span class="mtag">${s}</span>`).join('')}
+    </div>
+    ${actionButtons}
+  `;
+
+  document.getElementById('mBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeM(e){if(!e||e.target===document.getElementById('mBg')){document.getElementById('mBg').classList.remove('open');document.body.style.overflow=''}}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});const resumeWrap=document.getElementById('resumeWrap');const resumeBtn=document.getElementById('resumeBtn');resumeBtn.addEventListener('click',e=>{e.stopPropagation();resumeWrap.classList.toggle('open')});document.addEventListener('click',()=>resumeWrap.classList.remove('open'));const resumeLinks={ml:'#',ai:'#',data:'#'};function openResume(key){const url=resumeLinks[key];if(url&&url!=='#')window.open(url,'_blank')}const ham=document.getElementById('ham'),mob=document.getElementById('mob');ham.addEventListener('click',()=>mob.classList.toggle('open'));document.querySelectorAll('.ml').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')));const secs=['hero','about','timeline','skills','projects','contact'];const navAs=document.querySelectorAll('.n-links a');function spy(){let cur='hero';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=90)cur=id});navAs.forEach(a=>a.classList.toggle('active',a.dataset.sec===cur))}window.addEventListener('scroll',spy,{passive:true});spy();const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.fade').forEach(el=>obs.observe(el));const tlOuter=document.querySelector('.tl-outer');const tlFill=document.getElementById('tlFill');const tlEntries=document.querySelectorAll('.tl-entry');function tickTL(){if(!tlOuter)return;const r=tlOuter.getBoundingClientRect(),vh=window.innerHeight;const pct=Math.min(100,Math.max(0,(vh*.75-r.top)/r.height*100));tlFill.style.height=pct+'%';tlEntries.forEach(el=>{if(el.getBoundingClientRect().top<vh*.82)el.classList.add('vis')})}window.addEventListener('scroll',tickTL,{passive:true});window.addEventListener('resize',tickTL);tickTL();function toggleExp(btn){const body=btn.nextElementSibling;const isOpen=body.classList.toggle('open');btn.classList.toggle('open',isOpen);const txt=btn.childNodes[btn.childNodes.length-1];if(txt.nodeType===3)txt.textContent=isOpen?' Hide details':' Show details'}const cForm=document.getElementById('cForm'),fBtn=document.getElementById('fBtn'),fOk=document.getElementById('fOk');cForm.addEventListener('submit',async e=>{e.preventDefault();fBtn.textContent='Sending...';fBtn.disabled=true;try{const res=await fetch(cForm.action,{method:'POST',body:new FormData(cForm),headers:{'Accept':'application/json'}});if(res.ok){fBtn.textContent='Sent!';fOk.classList.add('show');cForm.reset()}else{fBtn.textContent='Error: email me directly';fBtn.disabled=false}}catch{fBtn.textContent='Error: email me directly';fBtn.disabled=false}});
+  </script>
+ </body>
+</html>
